@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+:root {
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --success: #10b981;
+  --bg-gradient: linear-gradient(135deg, #5b7c9e 0%, #eff6ff 100%);
+  --card-bg: rgba(255, 255, 255, 0.8);
+}
+
+body {
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  font-family: 'Inter', sans-serif;
+  color: #1e293b;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 800px;
+  margin: 80px auto;
+  padding: 0 24px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 900;
+  background: linear-gradient(to right, #4f46e5, #ec4899);
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 60px;
+  letter-spacing: -0.04em;
+}
+
+.question-card {
+  background: var(--card-bg) !important;
+  backdrop-filter: blur(12px) !important;
+  border-radius: 24px !important;
+  margin-bottom: 40px !important;
+  
+  /* Усиленная обводка */
+  border: 2px solid rgba(99, 102, 241, 0.3) !important; 
+  
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+/* Возвращаем эффект при наведении */
+.question-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  border-color: var(--primary) !important;
+  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2) !important;
+}
+
+/* Верхняя часть с другим оттенком */
+.question-header {
+  background: rgba(99, 102, 241, 0.08); /* Светло-синий оттенок */
+  padding: 30px 40px; /* Отступы теперь здесь */
+  border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+}
+
+.question-header h6 {
+  margin: 0 !important; /* Убираем лишние отступы */
+  padding: 0 !important;
+  border: none !important; /* Убираем старую полоску снизу */
+  color: #1e293b;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+/* Нижняя часть с белым фоном */
+.question-content {
+  padding: 30px 40px;
+  background: #ffffff;
+}
+
+/* Стильные неоновые варианты ответов */
+.option-label {
+  display: flex;
+  align-items: center;
+  padding: 18px 24px;
+  margin: 14px 0;
+  background: #ffffff;
+  border: 2px solid #f1f5f9;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.option-label:hover {
+  border-color: var(--primary);
+  background: #f8fafc;
+  transform: translateX(5px);
+}
+
+/* Состояние при выборе */
+.option-label:has(input:checked) {
+  background: #eef2ff;
+  border-color: var(--primary);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+  color: var(--primary-hover);
+}
+
+input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #cbd5e1;
+  border-radius: 50%;
+  margin-right: 18px;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  transition: all 0.2s ease;
+  background: #fff;
+}
+
+input[type="radio"]::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: scale(0);
+  transition: 0.2s transform ease-in-out;
+  background-color: var(--primary);
+  box-shadow: inset 1em 1em var(--primary);
+}
+
+input[type="radio"]:checked {
+  border-color: var(--primary);
+}
+
+input[type="radio"]:checked::before {
+  transform: scale(1);
+}
+
+/* Кнопка "Глосс" */
+.submit-btn {
+  width: 100%;
+  padding: 20px;
+  margin-top: 50px;
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  color: white;
+  border: none;
+  border-radius: 18px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+  transition: all 0.3s;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(168, 85, 247, 0.4);
+  filter: saturate(1.2);
+}
+.progress-container {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
+  margin-bottom: 30px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #ec4899);
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 0 4px 4px 0;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+}
+
+/* Результат в стиле "Bento" */
+.result-card {
+  text-align: center;
+  background: #ffffff;
+  padding: 80px 40px;
+  border-radius: 32px;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.08);
+}
+/* Специальный стиль для кнопок на экране результата */
+.result-card .submit-btn {
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%) !important;
+  color: #ffffff !important; /* Чисто белый текст для максимальной видимости */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); /* Легкая тень под буквами */
+  font-weight: 800;
+  border: none;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4) !important;
+}
+
+.result-card .submit-btn:hover {
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6) !important;
+  filter: brightness(1.2);
+}
+
+.score-text {
+  font-size: 4rem; /* Немного уменьшили, чтобы текст "из" поместился в строку */
+  font-weight: 900;
+  background: linear-gradient(45deg, #6366f1, #ec4899); /* Тот же градиент, что в заголовке */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 10px 0;
+  display: block;
+}
+
+/* Общий контейнер для форм входа и регистрации */
+.auth-container {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    text-align: center;
+    font-family: 'Roboto', sans-serif;
+}
+
+.auth-container h2 {
+    color: #1976d2; /* Цвет из твоей темы MUI */
+    margin-bottom: 20px;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Чтобы паддинги не раздували инпуты */
+}
+
+.auth-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.auth-container button:hover {
+    background-color: #1565c0;
+}
+
